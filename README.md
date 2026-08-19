@@ -196,11 +196,18 @@ Use `--host 0.0.0.0` to make the viewer reachable from other machines. Replace `
 strix --target ./app-directory
 
 # Security review of a GitHub repository
-strix --target https://github.com/org/repo
+strix --target https://github.com/org/repo.git
 
 # Black-box web application assessment
 strix --target https://your-app.com
 ```
+
+Web targets are host-level: paths and queries passed to `--target` are removed,
+and repeated URLs on the same host collapse to one target. Put exact starting
+endpoints in `--instruction`. Network references entered in the interactive
+start screen are inferred as host/IP targets while the complete text remains the
+task. Scheme, port, path, and query differences on the same host collapse to one
+target; distinct hosts, subdomains, and IP addresses remain separate targets.
 
 ### API Testing (OpenAPI / Swagger / Postman)
 
@@ -231,7 +238,7 @@ strix --target "postman://<collection-uuid>?env=<environment-uuid>"
 strix --target https://your-app.com --instruction "Perform authenticated testing using credentials: user:pass"
 
 # Multi-target testing (source code + deployed app)
-strix -t https://github.com/org/app -t https://your-app.com
+strix -t https://github.com/org/app.git -t https://your-app.com
 
 # Targets from a file, one target per non-empty, non-comment line
 strix --target-list ./targets.txt
